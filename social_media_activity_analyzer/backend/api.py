@@ -21,6 +21,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from backend.chat_manager import ChatSessionStore, TurnConflictError  # noqa: E402
 from src.image_ocr import extract_text_from_image  # noqa: E402
 from src.predict import (  # noqa: E402
     ETHICAL_DISCLAIMER,
@@ -52,6 +53,7 @@ app.add_middleware(
 
 # Singleton model manager (loads & caches models once, never per request)
 _MANAGER: ModelManager | None = None
+_CHAT_STORE: ChatSessionStore | None = None
 
 
 def get_manager() -> ModelManager:
@@ -59,6 +61,13 @@ def get_manager() -> ModelManager:
     if _MANAGER is None:
         _MANAGER = ModelManager()
     return _MANAGER
+
+
+def get_chat_store() -> ChatSessionStore:
+    global _CHAT_STORE
+    if _CHAT_STORE is None:
+        _CHAT_STORE = ChatSessionStore()
+    return _CHAT_STORE
 
 
 def _resolve_predictor(model: str | None, confidence_threshold: float) -> tuple[str, Any]:
@@ -256,3 +265,55 @@ async def predict_image(
         "overall_prediction": overall.to_dict(),
         "line_predictions": line_predictions,
     }
+
+
+class ChatMessageRequest(BaseModel):
+    room_id: str = Field(default="default")
+    sender: str = Field(..., description="'A' or 'B'")
+    sender_name: str | None = None
+    text: str = ""
+    confidence_threshold: float = Field(default=0.60, ge=0.40, le=0.95)
+    model: str = Field(default="logistic_regression")
+
+
+class ChatResetRequest(BaseModel):
+    room_id: str = Field(default="default")
+    person_a_name: str | None = None
+    person_b_name: str | None = None
+
+
+@app.get("/api/chat/session")
+def get_chat_session(room_id: str = "default") -> dict[str, Any]:
+    return get_chat_store().get_session(room_id=room_id)
+
+
+@app.post("/api/chat/message")
+def post_chat_message(req: ChatMessageRequest) -> dict[str, Any]:
+    _, predictor = _resolve_predictor(req.model, req.confidence_threshold)
+    try:
+        session, latest_message = get_chat_store().add_turn_message(
+            room_id=req.room_id,
+            sender=req.sender,
+            text=req.text,
+            predictor=predictor,
+            confidence_threshold=req.confidence_threshold,
+            sender_name=req.sender_name,
+        )
+    except TurnConflictError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    return {
+        "session": session,
+        "latest_message": latest_message,
+    }
+
+
+@app.post("/api/chat/reset")
+def reset_chat_session(req: ChatResetRequest) -> dict[str, Any]:
+    return get_chat_store().reset_session(
+        room_id=req.room_id,
+        person_a_name=req.person_a_name,
+        person_b_name=req.person_b_name,
+    )

@@ -450,3 +450,72 @@ def test_sexual_harassment_dm_detected_without_profanity() -> None:
         assert body["needs_human_review"] is True
 
 
+def test_turn_based_two_person_chat_and_ai_verdict() -> None:
+    client = TestClient(fastapi_app)
+    room = "pytest_chat_room"
+
+    r_reset = client.post(
+        "/api/chat/reset",
+        json={"room_id": room, "person_a_name": "Ali", "person_b_name": "Sara"},
+    )
+    assert r_reset.status_code == 200
+    assert r_reset.json()["current_turn"] == "A"
+
+    # Person A sends a normal message -> succeeds and hands turn to B
+    r1 = client.post(
+        "/api/chat/message",
+        json={
+            "room_id": room,
+            "sender": "A",
+            "text": "Hey Sara, are we still meeting at the library at 3pm for our term project?",
+            "model": "logistic_regression",
+        },
+    )
+    assert r1.status_code == 200
+    sess1 = r1.json()["session"]
+    assert sess1["current_turn"] == "B"
+    assert sess1["overall_verdict"]["status"] == "normal"
+
+    # Person A cannot send twice in a row while waiting for B
+    r_conflict = client.post(
+        "/api/chat/message",
+        json={"room_id": room, "sender": "A", "text": "Hello again?"},
+    )
+    assert r_conflict.status_code == 409
+
+    # Person B replies normally -> conversation stays normal and hands turn back to A
+    r2 = client.post(
+        "/api/chat/message",
+        json={
+            "room_id": room,
+            "sender": "B",
+            "text": "Yes, I am bringing the presentation slides at 3pm.",
+            "model": "logistic_regression",
+        },
+    )
+    assert r2.status_code == 200
+    sess2 = r2.json()["session"]
+    assert sess2["current_turn"] == "A"
+    assert sess2["overall_verdict"]["status"] == "normal"
+    assert sess2["overall_verdict"]["total_messages"] == 2
+
+    # Person A escalates with harassment using BiLSTM -> whole chat flips to suspicious
+    r3 = client.post(
+        "/api/chat/message",
+        json={
+            "room_id": room,
+            "sender": "A",
+            "text": "You are such a pathetic idiot, nobody wants you here, shut up.",
+            "model": "bilstm",
+        },
+    )
+    assert r3.status_code == 200
+    sess3 = r3.json()["session"]
+    assert sess3["current_turn"] == "B"
+    assert sess3["overall_verdict"]["status"] == "suspicious"
+    assert sess3["overall_verdict"]["predicted_category"] == "harassment"
+    assert sess3["overall_verdict"]["needs_human_review"] is True
+    assert sess3["overall_verdict"]["flagged_count"] == 1
+
+
+
