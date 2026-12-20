@@ -1,0 +1,23 @@
+===========================================================================
+PHASE 4: DATASET CLEANING AND PREPROCESSING
+===========================================================================
+Initial combined records: 92,663
+After removing missing/empty raw texts: 92,663
+After normalized raw deduplication (leakage prevention): 81,784
+Cleaning and lemmatizing messages (this may take ~15-30 seconds)...
+After removing messages empty post-cleaning: 81,762
+Final unique cleaned records: 80,598
+
+Cleaned dataset category distribution:
+  - violence   : 386 (0.48%)
+  - fraud      : 19,054 (23.64%)
+  - harassment : 13,116 (16.27%)
+  - other      : 48,042 (59.61%)
+
+[VERIFIED] Zero cleaned_text overlap across train, validation, and test splits.
+
+Split counts by category:
+  - train (full)   : total=56,418 | {'violence': 270, 'fraud': 13338, 'harassment': 9181, 'other': 33629}
+  - train_balanced : total=13,770 | {'violence': 270, 'fraud': 4500, 'harassment': 4500, 'other': 4500}
+  - validation     : total=12,090 | {'violence': 58, 'fraud': 2858, 'harassment': 1967, 'other': 7207}
+  - test           : total=12,090 | {'violence': 58, 'fraud': 2858, 'harassment': 1968, 'other': 7206}

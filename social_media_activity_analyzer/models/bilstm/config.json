@@ -1,0 +1,29 @@
+{
+  "model_key": "bilstm",
+  "model_name": "PyTorch BiLSTM",
+  "vocab_size": 25000,
+  "embed_dim": 128,
+  "hidden_dim": 128,
+  "max_len": 256,
+  "num_classes": 4,
+  "categories": [
+    "violence",
+    "fraud",
+    "harassment",
+    "other"
+  ],
+  "dropout": 0.35,
+  "embed_dropout": 0.2,
+  "label_smoothing": 0.0,
+  "temperature": 1.6416,
+  "calibrated": true,
+  "learning_rate": 0.001,
+  "batch_size": 128,
+  "epochs_run": 8,
+  "best_epoch": 8,
+  "best_val_macro_f1": 0.7625,
+  "training_duration_seconds": 1283.79,
+  "device_used": "cpu",
+  "train_split": "train.csv",
+  "seed": 42
+}

@@ -1,0 +1,167 @@
+===========================================================================
+PHASE 3: DATASET INSPECTION AND UNDERSTANDING
+===========================================================================
+
+--- Dataset: scam_shield_sms ---
+Total records: 24,072
+
+Column names and data types:
+  - text: str
+  - label: str
+  - source: str
+  - scam_type: str
+  - original_split: str
+
+Missing values per column:
+  - text: 0
+  - label: 0
+  - source: 0
+  - scam_type: 11,573
+  - original_split: 0
+Empty/whitespace-only `text` rows: 0
+Exact duplicate `text` messages (within dataset): 0
+Case-insensitive trimmed duplicate messages (within dataset): 0
+Original splits: {'train': 21054, 'test': 1510, 'validation': 1508}
+Preliminary 4-category counts: {'fraud': 12499, 'other': 11573}
+
+First 5 rows (text truncated to 100 chars for readability):
+                                                                                                text label       source    scam_type original_split
+                         Absa: Your Absa Rewards cashback of R142.10 has been paid. <URL>.za/rewards  safe    synthetic          NaN          train
+I've told you everything about me, but I still don't know much about you. Do you live alone? Do you   scam synthetic_v2 romance_scam          train
+                                                                  I anything lor. Just let me know..  safe  mishra_soni          NaN          train
+United we stand divided we fall. Let’s put our differences aside and work together to support the ne  scam      imc2025       others          train
+Hi, you might have received an SMS from sender ID DSHSMS regarding an income tax refund. We would li  scam      imc2025   government          train
+
+--- Dataset: difraud_sms ---
+Total records: 6,574
+
+Column names and data types:
+  - text: str
+  - label: int64
+  - original_split: str
+  - domain: str
+
+Missing values per column:
+  - text: 0
+  - label: 0
+  - original_split: 0
+  - domain: 0
+Empty/whitespace-only `text` rows: 0
+Exact duplicate `text` messages (within dataset): 0
+Case-insensitive trimmed duplicate messages (within dataset): 1
+Original splits: {'train': 5259, 'test': 658, 'validation': 657}
+Preliminary 4-category counts: {'other': 5300, 'fraud': 1274}
+
+First 5 rows (text truncated to 100 chars for readability):
+                                                                                             text  label original_split domain
+We made it! Eta at taunton is 12:30 as planned, hope that���s still okday?! Good to see you! :-xx      0          train    sms
+                                                                     Pathaya enketa maraikara pa'      0          train    sms
+                                           No need to say anything to me. I know i am an outsider      0          train    sms
+                                                                   Y ü wan to go there? C doctor?      0          train    sms
+                                                   Staff of placement training in Amrita college.      0          train    sms
+
+--- Dataset: difraud_phishing ---
+Total records: 15,272
+
+Column names and data types:
+  - text: str
+  - label: int64
+  - original_split: str
+  - domain: str
+
+Missing values per column:
+  - text: 0
+  - label: 0
+  - original_split: 0
+  - domain: 0
+Empty/whitespace-only `text` rows: 0
+Exact duplicate `text` messages (within dataset): 113
+Case-insensitive trimmed duplicate messages (within dataset): 129
+Original splits: {'train': 12217, 'test': 1528, 'validation': 1527}
+Preliminary 4-category counts: {'other': 9198, 'fraud': 6074}
+
+First 5 rows (text truncated to 100 chars for readability):
+                                                                                                text  label original_split   domain
+Ciao, Scusate il ritardo, ho appena risposto ai ticket! Ciao, Andrea -- Andrea Di Pasquale Software       0          train phishing
+                                           rn -- Nathan Kauffman DNC Research Associate 574-849-4726      0          train phishing
+The attached spreadsheet shows the quarterly reclasses between O&M and COGS for Transwestern for the      0          train phishing
+**FOR blasting** Statement on Announcement of Carly Fiorina as Ted Cruz's Running Mate "This is a de      0          train phishing
+.free { font-family:Arial, Helvetica, sans-serif; font-size:13px;} .largefont { font-family:Arial, H      0          train phishing
+
+--- Dataset: difraud_job_scams ---
+Total records: 14,295
+
+Column names and data types:
+  - text: str
+  - label: int64
+  - original_split: str
+  - domain: str
+
+Missing values per column:
+  - text: 0
+  - label: 0
+  - original_split: 0
+  - domain: 0
+Empty/whitespace-only `text` rows: 0
+Exact duplicate `text` messages (within dataset): 0
+Case-insensitive trimmed duplicate messages (within dataset): 9
+Original splits: {'train': 11436, 'test': 1430, 'validation': 1429}
+Preliminary 4-category counts: {'other': 13696, 'fraud': 599}
+
+First 5 rows (text truncated to 100 chars for readability):
+                                                                                                text  label original_split    domain
+The Role: To lead and develop our cutting edge mobile casino web applications, based on front line t      0          train job_scams
+We are looking for a creative and proficient in all aspects of food preparation, working executive c      0          train job_scams
+Qubit: Cutting Edge Big Data Engineering Qubit's New York office is growing, and we need a Partner S      0          train job_scams
+(We have more than 1500+ Job openings in our website and some of them are relevant to this job. Feel      0          train job_scams
+Gata Labs is a Toronto based Platform­as­a­service (PaaS) company aiming to change the way consumers      0          train job_scams
+
+--- Dataset: jigsaw_toxicity ---
+Total records: 32,450
+
+Column names and data types:
+  - id: str
+  - comment_text: str
+  - toxic: int64
+  - severe_toxic: int64
+  - obscene: int64
+  - threat: int64
+  - insult: int64
+  - identity_hate: int64
+  - original_split: str
+
+Missing values per column:
+  - id: 0
+  - comment_text: 0
+  - toxic: 0
+  - severe_toxic: 0
+  - obscene: 0
+  - threat: 0
+  - insult: 0
+  - identity_hate: 0
+  - original_split: 0
+Empty/whitespace-only `comment_text` rows: 0
+Exact duplicate `comment_text` messages (within dataset): 5,175
+Case-insensitive trimmed duplicate messages (within dataset): 5,187
+Original splits: {'train': 25960, 'validation': 6490}
+Preliminary 4-category counts: {'other': 16249, 'harassment': 15740, 'violence': 461}
+
+First 5 rows (text truncated to 100 chars for readability):
+              id                                                                                         comment_text  toxic  severe_toxic  obscene  threat  insult  identity_hate original_split
+17dd17eb535029d6 " Dear Jesus. Really, has Vander Plaats really become the Lt Gov man? We gotta deal with ""why Repub      1             0        1       0       1              1          train
+9fc74022287f6325 You NDP attack queers, sorry, Cabal of Sanctimonious Hypocrites, will go to any length to keep wikip      0             0        0       0       0              0          train
+1f64687358ed17f0 Tree thinking eliminates major swats of what evolution is. Darwin emphasized five different concepts      0             0        0       0       0              0          train
+ad339ac2d862a2d1 " Eternity clause You are right about the referenced article is about not chaning the fundamental pr      0             0        0       0       0              0          train
+15c86e4139f26111 Unspecified source for Image:Nana.JPG Thanks for uploading Image:Nana.JPG. I noticed that the file's      0             0        0       0       0              0          train
+
+===========================================================================
+COMBINED RAW OVERVIEW (BEFORE CLEANING)
+===========================================================================
+Total combined records: 92,663
+Cross-dataset normalized duplicate messages: 9,777
+
+Combined category counts:
+  - Fighting / Violence (violence): 461 (0.50%)
+  - Fraud / Scams (fraud): 20,446 (22.06%)
+  - Harassment / Hate (harassment): 15,740 (16.99%)
+  - Other / Normal (other): 56,016 (60.45%)

@@ -1,0 +1,136 @@
+==============================================================================
+PHASE 6 + DL: HELD-OUT TEST SET EVALUATION
+==============================================================================
+Test set records: 12,090
+
+------------------------------------------------------------------------------
+MODEL: TF-IDF + Logistic Regression (logistic_regression)
+------------------------------------------------------------------------------
+Accuracy: 0.9080 | Macro Precision: 0.7560 | Macro Recall: 0.7803 | Macro F1: 0.7671 | Weighted F1: 0.9085 | ECE: 0.0149 | Brier: 0.1389
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    violence     0.3429    0.4138    0.3750        58
+       fraud     0.9043    0.8926    0.8984      2858
+  harassment     0.8426    0.8923    0.8667      1968
+       other     0.9342    0.9224    0.9283      7206
+
+    accuracy                         0.9080     12090
+   macro avg     0.7560    0.7803    0.7671     12090
+weighted avg     0.9094    0.9080    0.9085     12090
+
+Confusion Matrix (rows=actual, cols=predicted, order=['violence', 'fraud', 'harassment', 'other']):
+            violence  fraud  harassment  other
+violence          24      1          31      2
+fraud              1   2551          13    293
+harassment        35      4        1756    173
+other             10    265         284   6647
+
+False Positives / False Negatives per Category:
+  category  support   tp  fp  fn    tn
+  violence       58   24  46  34 11986
+     fraud     2858 2551 270 307  8962
+harassment     1968 1756 328 212  9794
+     other     7206 6647 468 559  4416
+
+Suspicious-vs-Normal Error Summary -> False Positives (normal flagged suspicious): 559 | False Negatives (suspicious missed as normal): 468
+
+------------------------------------------------------------------------------
+MODEL: TF-IDF + Calibrated Linear SVM (linear_svm_calibrated)
+------------------------------------------------------------------------------
+Accuracy: 0.9125 | Macro Precision: 0.8250 | Macro Recall: 0.7056 | Macro F1: 0.7357 | Weighted F1: 0.9107 | ECE: 0.0256 | Brier: 0.1345
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    violence     0.5625    0.1552    0.2432        58
+       fraud     0.9415    0.8555    0.8964      2858
+  harassment     0.8862    0.8547    0.8702      1968
+       other     0.9099    0.9570    0.9328      7206
+
+    accuracy                         0.9125     12090
+   macro avg     0.8250    0.7056    0.7357     12090
+weighted avg     0.9118    0.9125    0.9107     12090
+
+Confusion Matrix (rows=actual, cols=predicted, order=['violence', 'fraud', 'harassment', 'other']):
+            violence  fraud  harassment  other
+violence           9      0          45      4
+fraud              0   2445          12    401
+harassment         5      3        1682    278
+other              2    149         159   6896
+
+False Positives / False Negatives per Category:
+  category  support   tp  fp  fn    tn
+  violence       58    9   7  49 12025
+     fraud     2858 2445 152 413  9080
+harassment     1968 1682 216 286  9906
+     other     7206 6896 683 310  4201
+
+Suspicious-vs-Normal Error Summary -> False Positives (normal flagged suspicious): 310 | False Negatives (suspicious missed as normal): 683
+
+------------------------------------------------------------------------------
+MODEL: TF-IDF + Random Forest (random_forest)
+------------------------------------------------------------------------------
+Accuracy: 0.7840 | Macro Precision: 0.6917 | Macro Recall: 0.6831 | Macro F1: 0.6608 | Weighted F1: 0.7896 | ECE: 0.0870 | Brier: 0.3052
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    violence     0.5185    0.2414    0.3294        58
+       fraud     0.7685    0.8583    0.8109      2858
+  harassment     0.5580    0.9075    0.6910      1968
+       other     0.9217    0.7252    0.8117      7206
+
+    accuracy                         0.7840     12090
+   macro avg     0.6917    0.6831    0.6608     12090
+weighted avg     0.8243    0.7840    0.7896     12090
+
+Confusion Matrix (rows=actual, cols=predicted, order=['violence', 'fraud', 'harassment', 'other']):
+            violence  fraud  harassment  other
+violence          14      1          42      1
+fraud              0   2453         107    298
+harassment        10     27        1786    145
+other              3    711        1266   5226
+
+False Positives / False Negatives per Category:
+  category  support   tp   fp   fn    tn
+  violence       58   14   13   44 12019
+     fraud     2858 2453  739  405  8493
+harassment     1968 1786 1415  182  8707
+     other     7206 5226  444 1980  4440
+
+Suspicious-vs-Normal Error Summary -> False Positives (normal flagged suspicious): 1,980 | False Negatives (suspicious missed as normal): 444
+
+------------------------------------------------------------------------------
+MODEL: PyTorch BiLSTM (bilstm)
+------------------------------------------------------------------------------
+Accuracy: 0.9092 | Macro Precision: 0.7739 | Macro Recall: 0.8196 | Macro F1: 0.7947 | Weighted F1: 0.9101 | ECE: 0.0041 | Brier: 0.1353
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    violence     0.4366    0.5345    0.4806        58
+       fraud     0.8810    0.9328    0.9062      2858
+  harassment     0.8246    0.9080    0.8643      1968
+       other     0.9534    0.9031    0.9276      7206
+
+    accuracy                         0.9092     12090
+   macro avg     0.7739    0.8196    0.7947     12090
+weighted avg     0.9129    0.9092    0.9101     12090
+
+Confusion Matrix (rows=actual, cols=predicted, order=['violence', 'fraud', 'harassment', 'other']):
+            violence  fraud  harassment  other
+violence          31      0          26      1
+fraud              1   2666          10    181
+harassment        34     11        1787    136
+other              5    349         344   6508
+
+False Positives / False Negatives per Category:
+  category  support   tp  fp  fn    tn
+  violence       58   31  40  27 11992
+     fraud     2858 2666 360 192  8872
+harassment     1968 1787 380 181  9742
+     other     7206 6508 318 698  4566
+
+Suspicious-vs-Normal Error Summary -> False Positives (normal flagged suspicious): 698 | False Negatives (suspicious missed as normal): 318
